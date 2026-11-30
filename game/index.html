@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TIDEWRAKE — cargo is ballast</title>
+<style>
+  /* v6 FIX — the stage is exactly the viewport, and nothing may scroll.
+     The v5 build grew a browser scrollbar down the right edge of every
+     screenshot (its page was taller than the viewport). Here the page can
+     never be taller: margin and padding are zero, overflow is hidden on
+     both html and body, the canvas is a fixed 1280x800 block with no
+     border of its own (the gold frame is painted INSIDE the canvas), and
+     box-sizing is border-box everywhere so no frame can add a pixel. */
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #082a30; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { display: block; }
+  #stage { display: block; width: 1280px; height: 800px; border: 0; margin: 0; padding: 0; outline: none; touch-action: none; }
+  /* Helm buttons: invisible in screenshots, visible the moment keyboard
+     focus lands on them (focus-visible), so the game is Tab-playable. */
+  #helm { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; z-index: 5; }
+  #helm button {
+    opacity: 0; border: 2px solid #f9efce; background: #0e1f1d; color: #f9efce;
+    font: 700 16px Georgia, serif; padding: 8px 14px; cursor: pointer; border-radius: 4px;
+  }
+  #helm button:focus-visible { opacity: 1; outline: 3px solid #f5b13c; outline-offset: 2px; }
+  /* Read aloud, never shown: the status line screen readers announce.
+     Absolutely positioned at the origin with zero margin: a <p>'s
+     default 1em margin would otherwise push the document's scroll
+     height 17 px past the viewport (800 -> 817) even with overflow
+     hidden — exactly the kind of silent overflow v6 exists to kill. */
+  #status { position: absolute; top: 0; left: 0; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="800" aria-label="TIDEWRAKE: a pirate trading game. Sail the brig Brine Meridian, buy cacao at port, dump cargo to level your guns, and sink the Crimson Sloop."></canvas>
+<div id="helm" role="toolbar" aria-label="Helm controls">
+  <button type="button" data-act="helm-port" aria-label="Sail to port">Port (Enter)</button>
+  <button type="button" data-act="helm-fire" aria-label="Fire a volley">Fire (Space)</button>
+  <button type="button" data-act="helm-dump" aria-label="Dump cargo to level the guns">Dump (C)</button>
+  <button type="button" data-act="helm-buy" aria-label="Buy the picked cargo">Buy (1)</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/launch.js"></script>
+</body>
+</html>
