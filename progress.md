@@ -144,4 +144,5 @@ hulls/placards/seachart/scenes/tiller — none matches v5's filenames).
 - [x] pre-submit-check --session <own jsonl> --kit <kit dir> — PASS:
   authored 97.7% (≥30%), unwritten 2.3% (≤40%), main.ts 37 authored
   lines, 15 files from ≥2 messages; beacon root PASS; 4 screenshots PASS
-- [ ] Commit + push to https://github.com/ngockhanh973/best-pirate-game-20261130-1000-v6
+- [x] Commit + push to https://github.com/ngockhanh973/best-pirate-game-20261130-1000-v6
+  — commit `e1b541d`, pushed to main (repo created public, MIT).
